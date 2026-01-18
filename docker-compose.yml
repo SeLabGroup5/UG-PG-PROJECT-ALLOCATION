@@ -1,24 +1,24 @@
-version: '3.8'
+# version: '3.8'
 
 services:
-  db:
-    image: mariadb:11.2
-    container_name: SELab-db
-    environment:
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
-      MYSQL_DATABASE: ${DB_NAME}
-    ports:
-      - "3306:3306"
-    networks:
-      - selab-network  # Explicit network name
-    volumes:
-      - SELab-db-data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD}"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-    restart: unless-stopped
+  # db:
+  #   image: mariadb:11.2
+  #   container_name: SELab-db
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+  #     MYSQL_DATABASE: ${DB_NAME}
+  #   ports:
+  #     - "3306:3306"
+  #   networks:
+  #     - selab-network  
+  #   volumes:
+  #     - SELab-db-data:/var/lib/mysql
+  #   healthcheck:
+  #     test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD}"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 10
+  #   restart: unless-stopped
 
   backend:
     build: ./Backend
@@ -34,31 +34,31 @@ services:
       SERVER_PORT: 8080
     ports:
       - "8080:8080"
-    networks:
-      - selab-network
-    depends_on:
-      db:
-        condition: service_healthy
+    # networks:
+    #   - selab-network
+    # depends_on:
+    #   db:
+    #     condition: service_healthy
     restart: unless-stopped
     # Add extra hosts
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
-  frontend:
-    build: ./FrontEnd
-    container_name: SELab-frontend
-    ports:
-      - "5173:5173"
-    networks:
-      - selab-network
-    depends_on:
-      - backend
-    restart: unless-stopped
+#   frontend:
+#     build: ./FrontEnd
+#     container_name: SELab-frontend
+#     ports:
+#       - "5173:5173"
+#     networks:
+#       - selab-network
+#     depends_on:
+#       - backend
+#     restart: unless-stopped
 
-networks:
-  selab-network:
-    driver: bridge
-    name: selab-network  # Explicit name
+# networks:
+#   selab-network:
+#     driver: bridge
+#     name: selab-network  # Explicit name
 
 volumes:
   SELab-db-data:
